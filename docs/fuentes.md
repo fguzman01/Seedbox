@@ -83,10 +83,19 @@ cada post, `CLAUDE.md`); términos leídos **sólo en la fuente oficial** y con 
 - **Evidencia trazable:** sí en la clasificación (cada queja tiene `complaint_id`), pero **sin texto libre**: la referencia oficial de campos (<https://cfpb.github.io/api/ccdb/fields.html>) no lista ningún campo de narrativa y las respuestas de la API (con `has_narrative=true`) no traen ninguno. Sólo trae producto, tipo de problema, empresa y estado.
 - **Decisión / motivo:** la licencia es la mejor de todas las fuentes revisadas, pero sin la historia de la persona el radar no puede extraer dolores (sólo categorías). Se reabre si la API publica las narrativas (o si Felipe quiere usar sólo las categorías como señal de volumen).
 
+### Rankia (foros de autónomos, pymes, finanzas; España y México)
+- **Estado:** descartada (explorador, 2026-11-29)
+- **Público:** masivo y no técnico, en español: autónomos, pymes, ahorro, impuestos, hipotecas (los foros de autónomos y pymes anuncian unos 24.000 suscriptores cada uno, dato de la propia página).
+- **Volumen aproximado:** no medido (no hay API; se necesitaría raspar el HTML).
+- **Acceso:** sin API pública conocida; sólo páginas HTML. `robots.txt` (<https://www.rankia.com/robots.txt>, leído el 2026-11-29) no prohíbe `/foro/` ni, en general, `/foros/`, pero bloquea hilos concretos, `*.json` y varios parámetros.
+- **Términos de uso:** Aviso legal (<https://www.rankia.com/rankia/aviso-legal>, vigente desde el 19 de octubre de 2026, leído el 2026-11-29): prohíbe usar «los textos, imágenes, publicaciones» para incluirlos «en otros sitios ajenos a la plataforma» sin «autorización previa y por escrito», y reproducir o transformar los contenidos protegidos. No menciona el raspado de forma explícita, pero guardar y analizar los mensajes cae en esa reserva.
+- **Evidencia trazable:** sí (cada hilo tiene URL propia).
+- **Decisión / motivo:** el público es el que se busca, pero los términos exigen permiso escrito para reutilizar los mensajes. Se reabre si Rankia ofrece una vía oficial o autoriza el uso por escrito (lo pediría Felipe, no el explorador).
+
 ## Candidatas
 
 Quedan sin investigar a fondo las ideas del issue H24 que siguen (el explorador las revisa en las
-próximas corridas). Última corrida: 2026-11-22.
+próximas corridas). Última corrida: 2026-11-29.
 
 ### Bluesky (publicaciones públicas)
 - **Estado:** candidata (explorador, 2026-11-22)
@@ -95,7 +104,25 @@ próximas corridas). Última corrida: 2026-11-22.
 - **Acceso:** `app.bsky.feed.searchPosts`; no se pudo comprobar si exige cuenta (el host público respondió 403 desde esta sesión).
 - **Términos de uso:** Terms of Service (<https://bsky.social/about/support/tos>, leídos el 2026-11-22): no mencionan scraping, acceso automatizado ni uso para IA; remiten a las Community Guidelines y la Privacy Policy, que no se leyeron. No verificado el resto.
 - **Evidencia trazable:** sí (cada post tiene `at://` URI y link en bsky.app).
-- **Decisión / motivo:** se deja sin proponer: falta saber si la búsqueda exige cuenta (decisión de Felipe) y el público no es claramente masivo para dolores. Revisar de nuevo con acceso a docs.bsky.app.
+- **Decisión / motivo:** se deja sin proponer: falta saber si la búsqueda exige cuenta (decisión de Felipe) y el público no es claramente masivo para dolores. Revisado de nuevo el 2026-11-29: las páginas de docs.bsky.app redirigen a endpoints.bsky.app y bsky.network, y su contenido no se pudo leer; sigue sin verificar si exige cuenta y cuáles son los límites.
+
+### Lemmy (comunidades de lemmy.world y otras instancias federadas)
+- **Estado:** candidata (explorador, 2026-11-29)
+- **Público:** mixto; hay comunidades de finanzas personales, trabajo y hogar, pero el grueso es de entusiastas de tecnología y de habla inglesa. Es el sustituto abierto de Reddit, con menos gente.
+- **Volumen aproximado:** no medido.
+- **Acceso:** API HTTP de cada instancia; no se probó si la lectura exige cuenta.
+- **Términos de uso:** Términos de lemmy.world (<https://legal.lemmy.world/tos/>, leídos el 2026-11-29; revisados el 2025-06-09): la sección de bots sólo regula a los que publican o votan (deben marcarse como bot y no hacer publicidad); no dice nada sobre leer, raspar o reutilizar contenido. Cada instancia tiene sus propios términos: no verificados los de otras.
+- **Evidencia trazable:** sí (cada post tiene URL y `ap_id`).
+- **Decisión / motivo:** no se propone: el público masivo no está comprobado ni se midió el volumen de comunidades no técnicas. Medirlo es el siguiente paso.
+
+### Mastodon (líneas de tiempo públicas por hashtag)
+- **Estado:** candidata (explorador, 2026-11-29)
+- **Público:** general, con sesgo técnico; sin comunidades por tema de dolor, como Bluesky.
+- **Volumen aproximado:** no medido.
+- **Acceso:** `GET /api/v1/timelines/tag/:hashtag` es público en las instancias que lo permiten; cada servidor puede exigir token y desde la 4.5.0 puede desactivar los feeds por hashtag (<https://docs.joinmastodon.org/methods/timelines/>, leído el 2026-11-29).
+- **Términos de uso:** no verificado (la página de términos de mastodon.social no devolvió su texto el 2026-11-29; los términos son de cada instancia).
+- **Evidencia trazable:** sí (URL por publicación).
+- **Decisión / motivo:** no se propone: público sesgado a lo técnico y términos sin leer.
 
 
 ### Otros sitios de Stack Exchange no técnicos
@@ -114,7 +141,7 @@ próximas corridas). Última corrida: 2026-11-22.
 - **Acceso:** por investigar.
 - **Términos de uso:** no verificado.
 - **Evidencia trazable:** por verificar.
-- **Decisión / motivo:** el radar hoy está casi todo en inglés.
+- **Decisión / motivo:** el radar hoy está casi todo en inglés. 2026-11-29: Rankia quedó descartada (ver arriba). Quedan por mirar Helpmycash, Todoexpertos y Bandaancha (foros con preguntas y respuestas de hilo propio, que aparecen en la búsqueda); no se leyeron sus términos.
 
 ### APIs públicas y datos abiertos (reclamos, consultas ciudadanas)
 - **Estado:** candidata
@@ -123,7 +150,7 @@ próximas corridas). Última corrida: 2026-11-22.
 - **Acceso:** datos abiertos (suele ser gratuito y sin aprobación); por confirmar.
 - **Términos de uso:** no verificado (licencia de cada portal).
 - **Evidencia trazable:** por verificar.
-- **Decisión / motivo:** las licencias abiertas resuelven la duda de términos que pesó en ADR-0010.
+- **Decisión / motivo:** las licencias abiertas resuelven la duda de términos que pesó en ADR-0010. 2026-11-29: SERNAC (Chile) publica cifras agregadas de reclamos; la búsqueda no halló datos abiertos ni API con el texto del reclamo, y no se leyó datos.gob.cl ni el portal de Profeco. Sin texto libre pasaría lo mismo que con el CFPB.
 
 ## Rutina semanal del explorador (la crea Felipe)
 

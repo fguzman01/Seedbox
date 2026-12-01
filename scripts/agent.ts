@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import type { AgentStats } from "../src/lib/agent-stats";
 
 // Load .env when present; in a Claude Code environment the variables come from its settings.
 try {
@@ -13,7 +14,7 @@ try {
  *   npm run agent -- status
  *   npm run agent -- work extract|cluster|assess [--limit N]   → writes .agent/<kind>.work.json
  *   npm run agent -- work shortlist [--limit N] [--exclude 1,2] [--minNonTech N]                 → .agent/shortlist.work.json (read-only, H19)
- *   npm run agent -- stats [--days N]                           → .agent/stats.work.json (read-only counts per source and vertical, H25)
+ *   npm run agent -- stats [--days N]                           → .agent/stats.work.json (read-only counts per source and vertical, H25; assessment and analyst days, H28)
  *   npm run agent -- submit extract|cluster|assess <file>      → posts the results file
  */
 
@@ -63,11 +64,15 @@ async function main() {
   if (command === "stats") {
     const query = new URLSearchParams({ kind: "stats" });
     if (values.days) query.set("days", values.days);
-    const stats = await call(`/api/agent/work?${query}`);
+    const stats = (await call(`/api/agent/work?${query}`)) as unknown as AgentStats;
     await mkdir(WORK_DIR, { recursive: true });
     const out = path.join(WORK_DIR, "stats.work.json");
     await writeFile(out, JSON.stringify(stats, null, 2) + "\n");
     console.log(`stats for the last ${String(stats.days)} day(s) written to ${out}`);
+    console.log(
+      `assessed ${String(stats.assessment.assessed)}, pending ${String(stats.assessment.pending)}; ` +
+        `days without analyst run: ${String(stats.analystActivity.daysWithoutRun.length)}`,
+    );
     return;
   }
 

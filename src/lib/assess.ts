@@ -10,6 +10,12 @@ import { orderDueOpportunities } from "./work-order";
 /** How many pains are shown to the assessor as evidence. */
 const EVIDENCE_SAMPLE = 10;
 
+/** Never assessed, or assessed longer ago than `maxAgeDays`: the rule for "due" shared with the stats (H28). */
+export function dueCondition(now: Date, maxAgeDays = 30) {
+  const staleBefore = new Date(now.getTime() - maxAgeDays * 24 * 60 * 60 * 1000);
+  return or(isNull(opportunities.assessedAt), lt(opportunities.assessedAt, staleBefore));
+}
+
 export interface DueOptions {
   now?: Date;
   /** Never-assessed opportunities created longer ago than this go first (ADR-0009). */
@@ -28,7 +34,6 @@ export async function getDueOpportunities(
   maxAgeDays = 30,
   { now = new Date(), maxPendingDays: days = maxPendingDays() }: DueOptions = {},
 ) {
-  const staleBefore = new Date(now.getTime() - maxAgeDays * 24 * 60 * 60 * 1000);
   const candidates = await db
     .select({
       id: opportunities.id,
@@ -41,7 +46,7 @@ export async function getDueOpportunities(
     .from(opportunities)
     .innerJoin(pains, eq(pains.opportunityId, opportunities.id))
     .innerJoin(signals, eq(pains.signalId, signals.id))
-    .where(or(isNull(opportunities.assessedAt), lt(opportunities.assessedAt, staleBefore)))
+    .where(dueCondition(now, maxAgeDays))
     .groupBy(opportunities.id);
 
   const ranked = candidates.map((row) => ({

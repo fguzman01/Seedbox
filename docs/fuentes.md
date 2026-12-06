@@ -95,7 +95,7 @@ cada post, `CLAUDE.md`); términos leídos **sólo en la fuente oficial** y con 
 ## Candidatas
 
 Quedan sin investigar a fondo las ideas del issue H24 que siguen (el explorador las revisa en las
-próximas corridas). Última corrida: 2026-11-29.
+próximas corridas). Última corrida: 2026-12-06.
 
 ### Bluesky (publicaciones públicas)
 - **Estado:** candidata (explorador, 2026-11-22)
@@ -114,6 +114,7 @@ próximas corridas). Última corrida: 2026-11-29.
 - **Términos de uso:** Términos de lemmy.world (<https://legal.lemmy.world/tos/>, leídos el 2026-11-29; revisados el 2025-06-09): la sección de bots sólo regula a los que publican o votan (deben marcarse como bot y no hacer publicidad); no dice nada sobre leer, raspar o reutilizar contenido. Cada instancia tiene sus propios términos: no verificados los de otras.
 - **Evidencia trazable:** sí (cada post tiene URL y `ap_id`).
 - **Decisión / motivo:** no se propone: el público masivo no está comprobado ni se midió el volumen de comunidades no técnicas. Medirlo es el siguiente paso.
+- **Medición 2026-12-06:** la lectura es pública sin cuenta (`GET https://lemmy.world/api/v3/post/list?community_name=…` respondió 200 sin credenciales). Totales de posts históricos y usuarios activos en el mes, según `/api/v3/community`: `workreform` 1738 posts / 2356 activos (activismo laboral, más opinión que dolor); `antiwork` 340 / 694; `asklemmy` 10345 / 9929 (preguntas generales, sin tema); `relationship_advice` 256 / 243; `diy` 68 / 47; `smallbusiness` 2 / 11. Las comunidades de pymes y finanzas personales no existen o están vacías en lemmy.world. Sigue siendo una fuente de volumen bajo y poco concentrado en dolores: se deja como candidata sin proponer. Los términos de otras instancias siguen sin leer.
 
 ### Mastodon (líneas de tiempo públicas por hashtag)
 - **Estado:** candidata (explorador, 2026-11-29)
@@ -133,6 +134,8 @@ próximas corridas). Última corrida: 2026-11-29.
 - **Términos de uso:** ya leídos para Stack Exchange (ADR-0010).
 - **Evidencia trazable:** sí.
 - **Decisión / motivo:** costo mínimo de implementación si hay sitios con volumen. Es ampliar una fuente activa, no una fuente nueva.
+- **Medición 2026-12-06** (preguntas de los últimos 30 días, `filter=total` sin clave, API pública): `diy` 96, `law` 50, `english` 39, `travel` 24, `money` 24 (activo), `cooking` 20, `workplace` 19 (activo), `fitness` 5, `gardening` 5, `spanish` 4, `pets` 3, `lifehacks` 3, `sustainability` 3, `expatriates` 2, `health` 2, `outdoors` 2, `freelancing` 1, `parenting` 1, `pm` 0. Sólo `diy`, `law`, `english`, `travel` y `cooking` pasan el mínimo de ADR-0010 (C3: 20 preguntas). Ojo: `money` y `workplace`, ya activos, están justo en el borde o debajo del mínimo.
+- **Por qué no se propone esta semana:** ADR-0010 dejó fuera `diy` y `law` por densidad, no por volumen (problemas físicos o consultas legales puntuales que no se resuelven con software); la medición no cambia ese motivo. Si Felipe prefiere ampliar el radar a hogar y trámites legales aunque la señal de software sea baja, `diy` + `law` suman ~146 preguntas al mes con el mismo acceso y los mismos términos (ADR-0010): es una decisión de producto, no una fuente nueva. Los términos oficiales de la API no se pudieron releer en esta corrida (stackoverflow.com bloqueado desde el entorno): siguen valiendo los que leyó Felipe.
 
 ### Comunidades y foros en español, de oficios y de trabajo
 - **Estado:** candidata
@@ -142,6 +145,9 @@ próximas corridas). Última corrida: 2026-11-29.
 - **Términos de uso:** no verificado.
 - **Evidencia trazable:** por verificar.
 - **Decisión / motivo:** el radar hoy está casi todo en inglés. 2026-11-29: Rankia quedó descartada (ver arriba). Quedan por mirar Helpmycash, Todoexpertos y Bandaancha (foros con preguntas y respuestas de hilo propio, que aparecen en la búsqueda); no se leyeron sus términos.
+- **2026-12-06, Helpmycash** (finanzas personales, España): `robots.txt` (<https://www.helpmycash.com/robots.txt>, leído el 2026-12-06) bloquea a GPTBot y sólo cierra `/search` e `/info-requested` al resto. Aviso legal (<https://www.helpmycash.com/aviso-legal/>, leído el 2026-12-06): uso «personal y privado», prohíbe «su reproducción, transformación, distribución o comunicación pública» y «el entrenamiento de sistemas de aprendizaje automático» o IA. **Descartada** como Rankia: los términos excluyen el análisis con IA. Tampoco se confirmó que tenga foro con hilos propios, sólo artículos y comentarios.
+- **2026-12-06, Todoexpertos** (preguntas y respuestas en español): `robots.txt` (<https://www.todoexpertos.com/robots.txt>, leído el 2026-12-06) permite buscadores y asistentes de recuperación, pero declara «Disallow: /» a los bots de entrenamiento («el contenido no se regala para entrenamiento»). Sus términos de uso no se pudieron abrir (403 desde el entorno): **no verificado**. La señal de robots.txt apunta a la misma restricción que Helpmycash. Sigue candidata sólo hasta leer los términos.
+- **2026-12-06, Bandaancha** (telecomunicaciones, España): `https://www.bandaancha.eu/robots.txt` sólo respondió una redirección 301; no se leyó nada más. No verificado, y es un público de nicho técnico (conexión a internet), con poco valor sobre lo que ya hay.
 
 ### APIs públicas y datos abiertos (reclamos, consultas ciudadanas)
 - **Estado:** candidata

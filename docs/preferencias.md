@@ -27,14 +27,17 @@ Felipe). Cada ficha cita la versión usada. Si no dejó motivo se anota «sin mo
 | Oportunidad #63 | Créditos de IA y nube que expiran sin usarse | ❌ descartada (issue #51) | descartada como proponía la ficha; Felipe no dejó otro motivo | 2026-11-24 |
 | Oportunidad #100 | Mantener integraciones con APIs de terceros ante cambios que rompen | ❌ descartada (issue #58; antes ✅ aprobada) | sin motivo | 2026-11-29 |
 | Oportunidad #90 | Degradación percibida del rendimiento de los modelos de código | ❌ descartada (issue #60; antes ✅ aprobada) | sin motivo | 2026-11-29 |
-| Oportunidad #160 | Fundadores solos sin guía práctica de seguridad | ✅ aprobada (`estado:aprobada`, issue #57; en la cola de exploración) | sin motivo | 2026-11-29 |
-| Oportunidad #108 | Profesionales veteranos sin respuesta a sus postulaciones | ✅ aprobada (`estado:aprobada`, issue #59; en la cola) pese a que la ficha proponía descartar | sin motivo | 2026-11-29 |
+| Oportunidad #160 | Fundadores solos sin guía práctica de seguridad | ❌ descartada (issue #57; antes ✅ aprobada; el brief proponía descartar) | sin motivo (el brief: guía de US$5–29 de pago único con material gratuito abundante, no sostiene US$1.000/mes) | 2026-12-06 |
+| Oportunidad #108 | Profesionales veteranos sin respuesta a sus postulaciones | ❌ descartada (issue #59; antes ✅ aprobada; el brief proponía descartar) | sin motivo (el brief: los precios de las herramientas de CV no sostienen US$1.000/mes) | 2026-12-06 |
+| Oportunidad #124 | Asistentes de IA con tono robótico y repetitivo | ❌ descartada (issue #65) | descartada como proponía la ficha (nicho técnico sin quién pague); Felipe no dejó otro motivo | 2026-12-06 |
+| Demanda probada · ref. Enxovaly (BR) | App de ajuar del bebé y lista de regalos compartida | ❌ descartada (issue #67; antes 🧪 Validar) | prueba de humo en Meta (México y Chile): 129 visitas a ~US$ 0,02 y 0 inscritos; el anuncio atrae clics baratos, pero la propuesta no convence a este público | 2026-12-08 |
 
 ## Patrones
 
-- «Sin quién pague» y «nicho técnico» siguen siendo los motivos dominantes (6 de 12 descartes con motivo: #8, #4, #76, #41, #1, #23): descarta cuando la alternativa gratuita ya resuelve el problema o el público es de desarrolladores sin presupuesto.
-- Tras un brief que recomienda descartar, descarta: #67 y #73 pasaron por 🧪 Validar y el 2026-11-29 se cerraron ❌; #113, #66 y #63 también «como proponía la ficha».
-- Revirtió aprobaciones tras ver más datos: #8, #13, #100 y #90 pasaron de ✅ a ❌; una aprobación para explorar no es compromiso y el precio real verificado pesa más que la afinidad con el tema.
-- Sigue adelante con #2 y #42 (en validación, `en-curso`); en la cola de exploración esperan #160 (seguridad para fundadores solos) y #108 (veteranos sin respuesta, aprobada aunque la ficha proponía descartar).
+- «Sin quién pague» y «nicho técnico» siguen siendo los motivos dominantes (7 descartes con motivo: #8, #4, #76, #41, #1, #23, #124): descarta cuando la alternativa gratuita ya resuelve el problema o el público es de desarrolladores sin presupuesto.
+- Tras un brief que recomienda descartar, descarta: #67, #73, #160 y #108 pasaron por brief y se cerraron ❌; #113, #66, #63 y #124 también «como proponía la ficha». Ninguna aprobación para explorar sobrevivió a un brief que proponía descartar.
+- Revirtió aprobaciones tras ver más datos: #8, #13, #100, #90, #160 y #108 pasaron de ✅ a ❌; una aprobación para explorar no es compromiso y el precio real verificado pesa más que la afinidad con el tema.
+- Primera prueba de demanda probada: Enxovaly (ingreso verificado en Brasil) pasó a 🧪 Validar y la prueba de humo dio 0 inscritos de 129 visitas (2026-12-08): un ingreso verificado en otro país no basta; falta mirar si el público hispano se interesa antes de fichar (p. ej. señal de búsqueda o conversaciones).
+- Sigue adelante con #2 y #42 (en validación, `en-curso`); en la cola de exploración esperan #102 (feedback de tesis) y #27 (respaldo de Gmail y duplicados).
 - Descarta quejas sobre el servicio de una plataforma (#19, #36) que ninguna herramienta propia puede arreglar.
-- Los patrones son hipótesis (20 decisiones, casi todas sin motivo explícito) y no cambian pesos.
+- Los patrones son hipótesis (21 decisiones, casi todas sin motivo explícito) y no cambian pesos.

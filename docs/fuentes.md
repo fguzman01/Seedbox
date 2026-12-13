@@ -95,7 +95,25 @@ cada post, `CLAUDE.md`); términos leídos **sólo en la fuente oficial** y con 
 ## Candidatas
 
 Quedan sin investigar a fondo las ideas del issue H24 que siguen (el explorador las revisa en las
-próximas corridas). Última corrida: 2026-12-06.
+próximas corridas). Última corrida: 2026-12-13.
+
+### Consumidor.gov.br (reclamos de consumidores, Brasil)
+- **Estado:** candidata (explorador, 2026-12-13)
+- **Público:** masivo y no técnico: consumidores brasileños con reclamos contra bancos, telecomunicaciones, comercio y servicios (en portugués, no en español).
+- **Volumen aproximado:** no medido. Un repositorio de terceros (no oficial) dice tener 4,3 millones de registros entre dic/25 y nov/26; no verificado.
+- **Acceso:** datos abiertos publicados como CSV mensuales en el Portal Brasileiro de Dados Abertos (<https://dados.gov.br/dataset/reclamacoes-do-consumidor-gov-br1>). Desde esta sesión dados.gov.br respondió 401 y dados.mj.gov.br no resolvió, así que **no se pudo abrir ningún CSV ni su diccionario de campos**. Un resultado de búsqueda lista un recurso «Relato do Consumidor» (2020), pero no se confirmó que el texto libre esté en los archivos descargables.
+- **Términos de uso:** Términos de Uso oficiales (<https://www.consumidor.gov.br/pages/conteudo/publico/7>, leídos el 2026-12-13): «a realização de consultas a relatórios e estatísticas divulgados pelo site é aberta a qualquer pessoa… independentemente da finalidade», y el relato de la reclamación es información pública (sección 6); los datos personales quedan fuera. No mencionan raspado ni uso para IA. Licencia de los datos abiertos: «Creative Commons Attribution» según un resultado de búsqueda de dados.gov.br; la página institucional del ministerio habla de CC BY-ND 3.0 (sin derivados): **hay divergencia y no se verificó en la página oficial del conjunto**. `robots.txt` (<https://www.consumidor.gov.br/robots.txt>, leído el 2026-12-13) sólo cierra rutas de usuario y de reclamación individual.
+- **Evidencia trazable:** por verificar (no se confirmó un link estable por reclamo; el CSV tendría al menos un identificador).
+- **Decisión / motivo:** es la única fuente nueva con público masivo y texto libre público de una entidad estatal, pero faltan dos datos antes de proponerla: que el CSV traiga el relato y qué licencia tiene exactamente. Siguiente paso: que alguien abra un CSV mensual con acceso a dados.gov.br (se necesita permitir ese dominio en la red de la rutina) y revisar si el portugués sirve a Felipe como mercado. No se propone esta semana.
+
+### Menéame (agregador de noticias, España)
+- **Estado:** descartada (explorador, 2026-12-13)
+- **Público:** general, en español; enlaces de noticias y comentarios de opinión, no relatos de problemas personales.
+- **Volumen aproximado:** no medido.
+- **Acceso:** sólo HTML; `robots.txt` (<https://www.meneame.net/robots.txt>, leído el 2026-12-13) prohíbe `/api/`, `/backend/`, `/search` y los comentarios individuales (`/c/*`).
+- **Términos de uso:** no verificado (la página legal devolvió 403 desde el entorno).
+- **Evidencia trazable:** sí (cada noticia tiene URL), pero los comentarios individuales están vetados a los bots.
+- **Decisión / motivo:** el contenido es noticia y opinión, no dolores; además el `robots.txt` cierra los comentarios. Se reabre si ofrece una API de lectura.
 
 ### Bluesky (publicaciones públicas)
 - **Estado:** candidata (explorador, 2026-11-22)
@@ -146,7 +164,7 @@ próximas corridas). Última corrida: 2026-12-06.
 - **Evidencia trazable:** por verificar.
 - **Decisión / motivo:** el radar hoy está casi todo en inglés. 2026-11-29: Rankia quedó descartada (ver arriba). Quedan por mirar Helpmycash, Todoexpertos y Bandaancha (foros con preguntas y respuestas de hilo propio, que aparecen en la búsqueda); no se leyeron sus términos.
 - **2026-12-06, Helpmycash** (finanzas personales, España): `robots.txt` (<https://www.helpmycash.com/robots.txt>, leído el 2026-12-06) bloquea a GPTBot y sólo cierra `/search` e `/info-requested` al resto. Aviso legal (<https://www.helpmycash.com/aviso-legal/>, leído el 2026-12-06): uso «personal y privado», prohíbe «su reproducción, transformación, distribución o comunicación pública» y «el entrenamiento de sistemas de aprendizaje automático» o IA. **Descartada** como Rankia: los términos excluyen el análisis con IA. Tampoco se confirmó que tenga foro con hilos propios, sólo artículos y comentarios.
-- **2026-12-06, Todoexpertos** (preguntas y respuestas en español): `robots.txt` (<https://www.todoexpertos.com/robots.txt>, leído el 2026-12-06) permite buscadores y asistentes de recuperación, pero declara «Disallow: /» a los bots de entrenamiento («el contenido no se regala para entrenamiento»). Sus términos de uso no se pudieron abrir (403 desde el entorno): **no verificado**. La señal de robots.txt apunta a la misma restricción que Helpmycash. Sigue candidata sólo hasta leer los términos.
+- **2026-12-06, Todoexpertos** (preguntas y respuestas en español): `robots.txt` (<https://www.todoexpertos.com/robots.txt>, leído el 2026-12-06) permite buscadores y asistentes de recuperación, pero declara «Disallow: /» a los bots de entrenamiento («el contenido no se regala para entrenamiento»). Sus términos de uso no se pudieron abrir (403 desde el entorno): **no verificado**. La señal de robots.txt apunta a la misma restricción que Helpmycash. Sigue candidata sólo hasta leer los términos. Revisado de nuevo el 2026-12-13: `/condiciones-de-uso` devolvió 403 de Cloudflare («Sorry, you have been blocked»), así que sigue **no verificado** y el sitio bloquea a clientes automáticos.
 - **2026-12-06, Bandaancha** (telecomunicaciones, España): `https://www.bandaancha.eu/robots.txt` sólo respondió una redirección 301; no se leyó nada más. No verificado, y es un público de nicho técnico (conexión a internet), con poco valor sobre lo que ya hay.
 
 ### APIs públicas y datos abiertos (reclamos, consultas ciudadanas)

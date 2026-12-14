@@ -26,7 +26,7 @@ export type WorkKind = (typeof WORK_KINDS)[number];
 export const WORK_LIMITS: Record<WorkKind, { default: number; max: number }> = {
   extract: { default: 30, max: 100 },
   cluster: { default: 20, max: 50 },
-  assess: { default: 5, max: 20 },
+  assess: { default: 8, max: 20 },
 };
 
 export function clampLimit(kind: WorkKind, requested: unknown): number {

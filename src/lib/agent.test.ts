@@ -72,7 +72,9 @@ describe("clampLimit and the results schema", () => {
   it("defaults and caps batch sizes", () => {
     expect(clampLimit("extract", undefined)).toBe(30);
     expect(clampLimit("extract", "500")).toBe(100);
-    expect(clampLimit("assess", "-1")).toBe(5);
+    expect(clampLimit("assess", "-1")).toBe(8);
+    expect(clampLimit("assess", undefined)).toBe(8);
+    expect(clampLimit("assess", "50")).toBe(20);
     expect(clampLimit("cluster", "12")).toBe(12);
   });
 

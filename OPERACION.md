@@ -104,7 +104,7 @@ Felipe aprobó el día anterior.
 | 01:13 domingo | PO (`product-owner`), antes del diseñador; empieza con la auditoría semanal del radar (H21) | — |
 | 02:00 domingo | Explorador de fuentes (`source-scout`, sonnet, búsqueda web; entorno del evaluador) | — (después del PO: su propuesta pasa por ✅ de Felipe y luego por el architect, no por el PO de esa semana) |
 | 03:00 domingo | Evaluador (`seedbox-evaluator`, sonnet, búsqueda web) | hay oportunidades evaluadas sin ficha **o** fichas en la cola de exploración (H26) |
-| 08:23 diario | Analista (ya existe) | — |
+| 08:23 diario | Analista (ya existe); tope en Assess: 3 rondas de 8 o ~40 min (H30) | — |
 | 21:00 | Cierre (el operador, sin tokens) | hubo movimiento o hay decisiones pendientes |
 
 - **Una tarea de desarrollo por día**, como en la factory.

@@ -19,9 +19,10 @@ Work in this order, because each step feeds the next. Stop a step when it report
 2. **Extract** (up to 2 rounds): `npm run agent -- work extract`, analyze, submit.
 3. **Cluster** (repeat while there are pains, up to 3 rounds): `npm run agent -- work cluster`,
    analyze, submit.
-4. **Assess** (1 round): `npm run agent -- work assess`, research, submit.
+4. **Assess** (up to 3 rounds of `--limit 8`; stop when a round hands out 0 items or when the run has
+   taken ~40 min): `npm run agent -- work assess --limit 8`, research, submit (H30).
 5. Finish with `npm run agent -- status` and a short summary: how many posts processed and
-   discarded, pains dropped by validation, opportunities created and assessed, anything that failed.
+   discarded, pains dropped by validation, opportunities created and assessed, anything that failed, and the total duration of the run.
 
 Each `work` call writes `.agent/<kind>.work.json`, which contains the batch **and the `rules`
 field: follow those rules exactly**. They are the same rules the Claude API pipeline uses

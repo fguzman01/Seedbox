@@ -95,7 +95,16 @@ cada post, `CLAUDE.md`); términos leídos **sólo en la fuente oficial** y con 
 ## Candidatas
 
 Quedan sin investigar a fondo las ideas del issue H24 que siguen (el explorador las revisa en las
-próximas corridas). Última corrida: 2026-12-13.
+próximas corridas). Última corrida: 2026-12-20.
+
+### Foro de MoneySavingExpert (finanzas del hogar y derechos del consumidor, Reino Unido)
+- **Estado:** recomendada (explorador, 2026-12-20; propuesta en el issue #77 (H31))
+- **Público:** masivo y no técnico: deudas, tarjetas, préstamos, quiebras, multas de estacionamiento, reclamos de reembolsos, banca, compras, hogar y salud. En inglés (Reino Unido).
+- **Volumen aproximado:** la API pública del foro devolvió 3.094 discusiones nuevas entre el 2026-11-20 y el 2026-12-20 (525 desde el 2026-12-13). Un gran bloque son concursos y sorteos («E: 31/12 Win a…», categorías 72 y 74) que se filtran por categoría; el resto es dolor real (por ejemplo, la categoría de deudas `76` y la de multas de estacionamiento `163` aparecen en las últimas horas). Los totales históricos por categoría (`/api/v2/categories`) pasan de 100.000 discusiones en banca, deudas y consumo.
+- **Acceso:** el foro corre sobre Vanilla Forums y su API de lectura `GET https://forums.moneysavingexpert.com/api/v2/discussions` respondió 200 **sin clave ni cuenta** (devuelve título, cuerpo, categoría, fecha, `url` y `countComments`; paginación por `page`/`limit`, con filtros `categoryID` y `dateInserted`). Los comentarios individuales no se probaron (el `robots.txt` cierra `/discussion/comment/`). Páginas HTML como `/categories` quedan tras el desafío de Cloudflare: sólo sirve la API. Sin costo.
+- **Términos de uso:** Términos del sitio (<https://www.moneysavingexpert.com/site/terms-conditions/>, leídos el 2026-12-20): el sitio, que incluye el Foro, es «for your own personal and non-commercial use only» (sección 2); lo que escriben los usuarios sigue siendo de ellos y sólo le dan licencia a MSE (7.1); el foro obliga a cumplir las «Forum rules», que forman parte de los términos (8.1). **No mencionan raspado, acceso automatizado ni uso para IA.** `robots.txt` del foro (<https://forums.moneysavingexpert.com/robots.txt>, leído el 2026-12-20): declara `Content-Signal: ai-train=yes, search=yes, ai-input=yes` para ClaudeBot, Claude-User, GPTBot y otros, y sólo cierra `/entry/`, `/messages/`, `/profile/`, `/search?`, `/discussion/comment/`, `/categories/root/` y los feeds RSS (`/discussion/…` y la API quedan abiertas). **No verificado:** el texto de las Forum rules (la página devolvió 403 de Cloudflare desde el entorno) y si «uso personal y no comercial» alcanza a una herramienta privada como Seedbox si algún día se comercializa: es una decisión de Felipe.
+- **Evidencia trazable:** sí, cada discusión tiene `url` propia (por ejemplo `https://forums.moneysavingexpert.com/discussion/5783213/…`) y `discussionID`.
+- **Decisión / motivo:** es la primera fuente nueva con público masivo, volumen alto, lectura sin cuenta y sin ninguna prohibición expresa en sus términos ni en su `robots.txt` (que además lo permite para IA). Riesgo medio por la cláusula de uso personal y no comercial y por las Forum rules sin leer. Sesgo: Reino Unido y en inglés. Propuesta como historia con restricción a categorías de dolor (deudas, banca, reclamos, consumo, multas) y exclusión de concursos.
 
 ### Consumidor.gov.br (reclamos de consumidores, Brasil)
 - **Estado:** candidata (explorador, 2026-12-13)
@@ -104,7 +113,7 @@ próximas corridas). Última corrida: 2026-12-13.
 - **Acceso:** datos abiertos publicados como CSV mensuales en el Portal Brasileiro de Dados Abertos (<https://dados.gov.br/dataset/reclamacoes-do-consumidor-gov-br1>). Desde esta sesión dados.gov.br respondió 401 y dados.mj.gov.br no resolvió, así que **no se pudo abrir ningún CSV ni su diccionario de campos**. Un resultado de búsqueda lista un recurso «Relato do Consumidor» (2020), pero no se confirmó que el texto libre esté en los archivos descargables.
 - **Términos de uso:** Términos de Uso oficiales (<https://www.consumidor.gov.br/pages/conteudo/publico/7>, leídos el 2026-12-13): «a realização de consultas a relatórios e estatísticas divulgados pelo site é aberta a qualquer pessoa… independentemente da finalidade», y el relato de la reclamación es información pública (sección 6); los datos personales quedan fuera. No mencionan raspado ni uso para IA. Licencia de los datos abiertos: «Creative Commons Attribution» según un resultado de búsqueda de dados.gov.br; la página institucional del ministerio habla de CC BY-ND 3.0 (sin derivados): **hay divergencia y no se verificó en la página oficial del conjunto**. `robots.txt` (<https://www.consumidor.gov.br/robots.txt>, leído el 2026-12-13) sólo cierra rutas de usuario y de reclamación individual.
 - **Evidencia trazable:** por verificar (no se confirmó un link estable por reclamo; el CSV tendría al menos un identificador).
-- **Decisión / motivo:** es la única fuente nueva con público masivo y texto libre público de una entidad estatal, pero faltan dos datos antes de proponerla: que el CSV traiga el relato y qué licencia tiene exactamente. Siguiente paso: que alguien abra un CSV mensual con acceso a dados.gov.br (se necesita permitir ese dominio en la red de la rutina) y revisar si el portugués sirve a Felipe como mercado. No se propone esta semana.
+- **Decisión / motivo:** es la única fuente nueva con público masivo y texto libre público de una entidad estatal, pero faltan dos datos antes de proponerla: que el CSV traiga el relato y qué licencia tiene exactamente. **2026-12-20:** la página del conjunto (<https://dados.gov.br/dados/conjuntos-dados/reclamacoes-do-consumidor-gov-br1>) ya responde 200, pero es una aplicación que carga los recursos por JavaScript y su API (`/api/publico/…`) devuelve 401 sin credenciales: sigue sin poder abrirse un CSV y sin confirmarse el relato ni la licencia. Siguiente paso: que alguien abra un CSV mensual con acceso a dados.gov.br (se necesita permitir ese dominio en la red de la rutina) y revisar si el portugués sirve a Felipe como mercado. No se propone esta semana.
 
 ### Menéame (agregador de noticias, España)
 - **Estado:** descartada (explorador, 2026-12-13)
@@ -175,6 +184,12 @@ próximas corridas). Última corrida: 2026-12-13.
 - **Términos de uso:** no verificado (licencia de cada portal).
 - **Evidencia trazable:** por verificar.
 - **Decisión / motivo:** las licencias abiertas resuelven la duda de términos que pesó en ADR-0010. 2026-11-29: SERNAC (Chile) publica cifras agregadas de reclamos; la búsqueda no halló datos abiertos ni API con el texto del reclamo, y no se leyó datos.gob.cl ni el portal de Profeco. Sin texto libre pasaría lo mismo que con el CFPB.
+
+### Otras revisadas el 2026-12-20 (sin entrada propia)
+- **Reclame Aqui** (reclamos de consumidores, Brasil): `robots.txt` (<https://www.reclameaqui.com.br/robots.txt>, leído el 2026-12-20) cierra `/busca/` y `/respondendo/`; no se leyeron sus términos ni se encontró API pública. Misma barrera de idioma (portugués) que Consumidor.gov.br. Sigue candidata, sin proponer.
+- **MetaFilter / Ask MetaFilter** (preguntas de vida cotidiana, inglés): `robots.txt` (<https://www.metafilter.com/robots.txt>, leído el 2026-12-20) declara `ai-train=no` y bloquea a bots de IA; términos no verificados (403 de Cloudflare). Descartada por la señal expresa contra IA.
+- **Quora**: `robots.txt` (<https://www.quora.com/robots.txt>, leído el 2026-12-20) prohíbe expresamente a todo bot el uso del contenido para IA salvo licencia contractual. Descartada.
+- **Mumsnet** (crianza y hogar, Reino Unido): el sitio entero devolvió el desafío de Cloudflare a clientes automáticos (403); no verificado, sin acceso.
 
 ## Rutina semanal del explorador (la crea Felipe)
 

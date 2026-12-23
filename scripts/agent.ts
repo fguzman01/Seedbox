@@ -16,13 +16,14 @@ try {
  *   npm run agent -- work shortlist [--limit N] [--exclude 1,2] [--minNonTech N]                 → .agent/shortlist.work.json (read-only, H19)
  *   npm run agent -- stats [--days N]                           → .agent/stats.work.json (read-only counts per source and vertical, H25; assessment and analyst days, H28)
  *   npm run agent -- submit extract|cluster|assess <file>      → posts the results file
+ *   npm run agent -- landing-test create <slug> <title> <pitch> → creates a public waitlist page /prueba/<slug> (H33)
  */
 
 const KINDS = ["extract", "cluster", "assess"];
 const WORK_DIR = ".agent";
 
 function usage(): never {
-  console.error("Usage: npm run agent -- status | stats [--days N] | work <extract|cluster|assess|shortlist> [--limit N] | submit <kind> <file>");
+  console.error("Usage: npm run agent -- status | stats [--days N] | work <extract|cluster|assess|shortlist> [--limit N] | submit <kind> <file> | landing-test create <slug> <title> <pitch>");
   process.exit(2);
 }
 
@@ -90,6 +91,18 @@ async function main() {
     console.log(`${items.length} ${kind} item(s) written to ${out}`);
     const shortfall = Number((work.quota as { shortfall?: number } | undefined)?.shortfall ?? 0);
     if (shortfall > 0) console.log(`non-tech quota short by ${shortfall}: the input is still biased toward devtools`);
+    return;
+  }
+
+  if (command === "landing-test") {
+    const [, , slug, title, pitch] = positionals;
+    if (kind !== "create" || !slug || !title || !pitch) usage();
+    const created = await call("/api/agent/landing-tests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug, title, pitch }),
+    });
+    console.log(`created ${String(created.path)}`);
     return;
   }
 

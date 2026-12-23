@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   index,
   integer,
   jsonb,
@@ -166,3 +167,46 @@ export const ingestRuns = pgTable(
 );
 
 export type IngestRun = typeof ingestRuns.$inferSelect;
+
+/** A public waitlist page used to validate an idea without paid services (H33). Served at /prueba/<slug>. */
+export const landingTests = pgTable(
+  "landing_tests",
+  {
+    id: serial("id").primaryKey(),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    pitch: text("pitch").notNull(),
+    active: boolean("active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
+  },
+  (t) => [uniqueIndex("landing_tests_slug_idx").on(t.slug)],
+);
+
+export type LandingTest = typeof landingTests.$inferSelect;
+
+/** Waitlist sign-ups: the email is the only personal data stored (H33). */
+export const landingSignups = pgTable(
+  "landing_signups",
+  {
+    id: serial("id").primaryKey(),
+    testId: integer("test_id")
+      .notNull()
+      .references(() => landingTests.id, { onDelete: "cascade" }),
+    email: text("email").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
+  },
+  (t) => [uniqueIndex("landing_signups_test_email_idx").on(t.testId, t.email)],
+);
+
+/** One row per page view: just a counter, no IP and no user agent (H33). */
+export const landingVisits = pgTable(
+  "landing_visits",
+  {
+    id: serial("id").primaryKey(),
+    testId: integer("test_id")
+      .notNull()
+      .references(() => landingTests.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
+  },
+  (t) => [index("landing_visits_test_idx").on(t.testId)],
+);

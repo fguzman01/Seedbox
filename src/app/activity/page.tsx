@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { getAnalystStatus } from "@/lib/analyst-status";
 import { getDb } from "@/lib/db/client";
+import { statsByTest } from "@/lib/landing-tests";
 import type { Signal } from "@/lib/db/schema";
 import { VERTICAL_LABELS } from "@/lib/pains";
 import { prefilterReason, prefilterRuleId } from "@/lib/prefilter";
@@ -20,6 +21,7 @@ import {
 import { SOURCE_IDS } from "@/lib/sources";
 import { sourceLabel } from "@/lib/sources/types";
 import { AnalystStatusSection } from "../components/analyst-status";
+import { LandingTestsSection } from "../components/landing-tests";
 import { SourceMixSection } from "../components/source-mix";
 import { EmptyState } from "../components/ui";
 import { Nav } from "../components/nav";
@@ -53,12 +55,17 @@ async function Activity({ searchParams }: Pick<PageProps<"/activity">, "searchPa
   const now = new Date();
   const filter = parseActivityFilter(await searchParams);
   const db = getDb();
-  const [analyst, mix] = await Promise.all([getAnalystStatus(db, now), getSourceMix(db, SOURCE_IDS, now)]);
+  const [analyst, mix, tests] = await Promise.all([
+    getAnalystStatus(db, now),
+    getSourceMix(db, SOURCE_IDS, now),
+    statsByTest(db),
+  ]);
 
   return (
     <>
       <AnalystStatusSection status={analyst} now={now} />
       <SourceMixSection mix={mix} now={now} />
+      <LandingTestsSection tests={tests} />
       {filter ? <FilteredList filter={filter} now={now} /> : <RecentLists />}
     </>
   );

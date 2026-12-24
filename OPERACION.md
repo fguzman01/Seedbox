@@ -56,6 +56,7 @@ viabilidad primero, y deja un `## Brief de exploración` en el issue; luego pasa
 para que reciba la tarjeta 🧪 Validar / ❌ Descartar. Con ✅ la ficha pasa a `estado:en-curso` (en validación:
 el experimento lo ejecuta Felipe) y sale de la cola. El architect, el developer y el PO siguen ignorando los
 `tipo:oportunidad`, también los `aprobada`.
+**Validar sin costo (H34):** 🧪 Validar exige antes una señal gratis en español y propone sólo experimentos sin costo (página `/prueba/<slug>`, publicaciones orgánicas, 5 conversaciones, link de pago a comisión); nunca anuncios pagados.
 **Demanda probada (H29, ADR-0015):** además del radar, el evaluador revisa cada semana 8–10 productos con
 ingresos verificados y público masivo que no tienen una buena versión en español, los anota en
 `docs/demanda-probada.md` y ficha los 1–2 mejores (`Demanda probada: … (ref. <producto>)`). Hasta 5 fichas

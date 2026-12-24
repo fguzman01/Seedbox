@@ -88,6 +88,8 @@ Preferencias consideradas: [docs/preferencias.md](<link a la versión usada>)
 ## Riesgos
 ## Evidencia del radar
 (citas textuales del archivo de trabajo, con su link a la fuente)
+## Señal gratis
+(sólo si la etapa es 🧪 Validar; ver «Free signal» abajo)
 ## Puntaje de viabilidad
 (tabla de abajo con la justificación de cada criterio)
 ## Etapa
@@ -112,11 +114,26 @@ Stages (replace "investigar más / construir / descartar"):
 
 - **🔎 Explorar:** information is missing to know whether it is worth it (unverified prices, doubtful demand).
 - **🧪 Validar:** there are real prices and a clear gap; what is missing is proof that someone pays
-  (a landing page, 5 conversations or a pre-sale). Requires real competitor prices and a clear gap.
+  (a landing page, 5 conversations or a pre-sale). Requires real competitor prices and a clear gap, and
+  a **free signal** written in the write-up first (see below). Never propose paid ads.
 - **🚀 Construir:** the three criteria score ≥ 6 **and** criterion 2 is supported by real competitor
   prices **with a link** (users × price ≥ the threshold, shown in the write-up), and the validation
   was already done or is not needed. Without real prices, "Construir" is forbidden.
 - **Propose to discard**, with the reason, when a criterion fails (≤ 3) or the market is saturated.
+
+### Free signal and cost-free validation (H34, Felipe 2026-12-22)
+
+Rule: **no upfront costs to validate** (`docs/preferencias.md`). Paid ads are forbidden as an experiment
+(the only ads test, #67, is not repeated).
+
+- Before proposing 🧪 Validar, gather a **free signal in Spanish** and write it under `## Señal gratis`
+  (in a brief, under `### Señal gratis`): searches (what people type, with the source or tool used) and
+  questions asked in forums or communities, each with its [link]. Lo que no se halló: "no encontrado".
+  Without this signal the stage is 🔎 Explorar, not 🧪 Validar.
+- The proposed experiment must cost nothing: the product's own page `/prueba/<slug>` (the waitlist page
+  from H33), organic posts in the communities where the radar found the pain (Felipe publishes them),
+  a script for 5 conversations and, if it applies, a payment link that only charges a commission when
+  someone buys. Name the `/prueba/<slug>` page in the experiment.
 
 ## Proven-demand round (H29, ADR-0015)
 
@@ -181,8 +198,12 @@ Viabilidad <0-10>/10 · Factibilidad de desarrollo <0-10>/10 (recalculada, con e
 (precios, demanda, competidores; cada dato con [link]; lo que no se halló: "no encontrado")
 ### Qué cambió
 (respecto de la ficha original)
-### Experimento más barato (sólo si la etapa es 🧪 Validar)
-(qué se hace, cuánto cuesta y cómo se mide; si Felipe lo aprueba, es el punto de partida del proyecto aparte)
+### Señal gratis (sólo si la etapa es 🧪 Validar)
+(búsquedas y preguntas en español en foros o comunidades, cada una con [link])
+### Experimento sin costo (sólo si la etapa es 🧪 Validar)
+(página propia `/prueba/<slug>`, publicaciones orgánicas en las comunidades donde el radar halló el dolor
+—las publica Felipe—, guion para 5 conversaciones y, si aplica, link de pago que sólo cobra comisión si
+alguien compra; cómo se mide. Nunca anuncios pagados. Si Felipe lo aprueba, es el punto de partida del proyecto aparte)
 ```
 
 If after deepening something decisive is still missing, say so and keep 🔎 Explorar as the stage; Felipe

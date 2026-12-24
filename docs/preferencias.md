@@ -35,6 +35,10 @@ Felipe). Cada ficha cita la versión usada. Si no dejó motivo se anota «sin mo
 | Oportunidad #27 | Gestión y respaldo de almacenamiento personal en la nube | ✅ aprobada 🧪 Validar; hoy en validación (`estado:en-curso`, issue #66) | sin motivo | 2026-12-13 |
 | Demanda probada · ref. Caça Plantão (BR) | Bolsa de guardias y suplencias para médicos | ✅ aprobada para explorar (issue #73, `estado:aprobada`); brief del 2026-12-20 propone descartar | sin motivo | 2026-12-20 |
 
+## Reglas
+
+- **Sin costos previos para validar** (Felipe, 2026-12-22). Antes de proponer 🧪 Validar la ficha trae una señal gratis en español (búsquedas y preguntas en foros o comunidades). El experimento es sin costo: página propia `/prueba/<slug>`, publicaciones orgánicas (las publica Felipe), guion de 5 conversaciones y, si aplica, un link de pago que sólo cobra comisión si alguien compra. Nunca anuncios pagados: #67 fue la única prueba con anuncios y no se repite.
+
 ## Patrones
 
 - «Sin quién pague» y «nicho técnico» siguen siendo los motivos dominantes (7 descartes con motivo: #8, #4, #76, #41, #1, #23, #124): descarta cuando la alternativa gratuita ya resuelve el problema o el público es de desarrolladores sin presupuesto.

@@ -42,8 +42,15 @@ Haz merge del pull request en GitHub para que todo el código quede en `main`.
    | `SEEDBOX_AGENT_TOKEN` | Tu token del analista |
    | `SEEDBOX_MAX_PENDING_DAYS` | Opcional, por defecto `14`: días que un post u oportunidad puede esperar antes de entrar al lote sí o sí (ver [Orden de reparto](#orden-de-reparto-del-trabajo)) |
 
-4. `web` → **Settings → Networking → Generate Domain**. Anota la URL, por ejemplo
-   `https://seedbox-production.up.railway.app`.
+4. `web` → **Settings → Networking → Generate Domain**. Anota la URL **exacta** que te da Railway: la
+   de este proyecto es `https://seedbox-production-133b.up.railway.app`.
+
+   > ⚠️ Los dominios `*.up.railway.app` son de todo Railway, no de tu cuenta: si el nombre ya estaba
+   > tomado, Railway le agrega un sufijo (aquí `-133b`). `seedbox-production.up.railway.app`, sin
+   > sufijo, es la app de otra persona. Antes de guardar un token o un secreto para un dominio,
+   > cópialo de **Settings → Networking** del servicio, nunca de memoria ni de un ejemplo. El
+   > 2026-12-24 un secreto guardado para el dominio sin sufijo mandó el token a ese sitio ajeno y hubo
+   > que cambiarlo.
 5. Abre la URL: el navegador te pedirá usuario y clave. El tablero aparecerá vacío.
 6. Opcional: `web` → **Settings → Deploy → Healthcheck Path** = `/api/health`, para que Railway no
    publique un despliegue que no llega a la base de datos.
@@ -111,16 +118,16 @@ Exchange muestran autor, pregunta, sitio y licencia CC BY-SA, como pide la licen
 El analista corre en un entorno de Claude Code en la nube, que por defecto no puede llegar a tu
 sitio. En claude.ai/code, abre el menú del entorno en la barra de título de la sesión → **Edit**:
 
-1. **Network access**: en *Allowed domains*, agrega el dominio de tu sitio (sólo el dominio, por
-   ejemplo `seedbox-production.up.railway.app`). Deja marcada la opción de los administradores de
+1. **Network access**: en *Allowed domains*, agrega el dominio de tu sitio (sólo el dominio, copiado de
+   Railway: `seedbox-production-133b.up.railway.app`). Deja marcada la opción de los administradores de
    paquetes.
 2. **El token**, de una de estas dos formas:
    - **Network secrets** (recomendado, si tu app lo muestra): un secreto para ese dominio que
      inyecte el encabezado `X-Seedbox-Agent-Token` con tu token. El token nunca queda visible para
      la sesión.
    - O una **variable de entorno** `SEEDBOX_AGENT_TOKEN` con tu token.
-3. **Variable de entorno** `SEEDBOX_URL` con la URL completa de tu sitio, por ejemplo
-   `https://seedbox-production.up.railway.app`.
+3. **Variable de entorno** `SEEDBOX_URL` con la URL completa de tu sitio:
+   `https://seedbox-production-133b.up.railway.app`.
 
 Los cambios se aplican en las sesiones nuevas. Documentación de Claude Code sobre esto:
 <https://code.claude.com/docs/en/cloud-environments#network-access>.

@@ -95,7 +95,7 @@ cada post, `CLAUDE.md`); términos leídos **sólo en la fuente oficial** y con 
 ## Candidatas
 
 Quedan sin investigar a fondo las ideas del issue H24 que siguen (el explorador las revisa en las
-próximas corridas). Última corrida: 2026-12-20.
+próximas corridas). Última corrida: 2026-12-27.
 
 ### Foro de MoneySavingExpert (finanzas del hogar y derechos del consumidor, Reino Unido)
 - **Estado:** recomendada (explorador, 2026-12-20; propuesta en el issue #77 (H31))
@@ -106,6 +106,33 @@ próximas corridas). Última corrida: 2026-12-20.
 - **Evidencia trazable:** sí, cada discusión tiene `url` propia (por ejemplo `https://forums.moneysavingexpert.com/discussion/5783213/…`) y `discussionID`.
 - **Decisión / motivo:** es la primera fuente nueva con público masivo, volumen alto, lectura sin cuenta y sin ninguna prohibición expresa en sus términos ni en su `robots.txt` (que además lo permite para IA). Riesgo medio por la cláusula de uso personal y no comercial y por las Forum rules sin leer. Sesgo: Reino Unido y en inglés. Propuesta como historia con restricción a categorías de dolor (deudas, banca, reclamos, consumo, multas) y exclusión de concursos.
 
+### Comunidad de Shopify (vendedores de tiendas online, Discourse)
+- **Estado:** candidata (explorador, 2026-12-27)
+- **Público:** emprendedores y pymes que venden online: ventas que no llegan, envíos, pagos, impuestos y facturación, proveedores. Sesgo: buena parte de las preguntas son de configuración de tema y de la plataforma. Sobre todo en inglés; la categoría «Español» (14) tiene sólo 7 temas al mes.
+- **Volumen aproximado:** `GET https://community.shopify.com/categories.json` (sin clave ni cuenta, 2026-12-27) mostró en el último mes: «Ask & Offer» 565 temas, «Shopify Discussion» 295, «Store Design» 51, «Technical Q&A» 37, «Shopify Apps» 38, «Payments + Shipping & Fulfilment» 27, «Accounting & Taxes» 8, «Start a Business» 6. Unos 1.000 temas al mes en total; los más cercanos a dolor de negocio son pocos cientos.
+- **Acceso:** Discourse con lectura JSON pública sin cuenta (`/latest.json`, `/c/<categoría>/<id>.json`). Sin costo. Su `robots.txt` (<https://community.shopify.com/robots.txt>, leído el 2026-12-27) sólo cierra rutas de administración, búsqueda y RSS.
+- **Términos de uso:** Términos de servicio de Shopify (<https://www.shopify.com/legal/terms>, leídos el 2026-12-27): sección 1, punto 9, prohíbe acceder a los Servicios o monitorear su información con «any robot, spider, scraper, or other automated means». **No verificado** si estos términos (que son de los comerciantes) cubren el foro de la comunidad: la página no trae términos propios del foro y no se encontró su página oficial de reglas. Una lectura prudente es que sí aplican.
+- **Evidencia trazable:** sí, cada tema tiene URL propia.
+- **Decisión / motivo:** no se propone: la cláusula expresa contra scrapers puede alcanzar al foro y la señal mezcla mucho soporte técnico de la plataforma. Se reabre si Shopify publica reglas del foro que permitan la lectura automatizada.
+
+### Patient.info (foros de salud, Reino Unido)
+- **Estado:** descartada (explorador, 2026-12-27)
+- **Público:** masivo y no técnico: pacientes y cuidadores hablando de salud y enfermedades. Inglés.
+- **Volumen aproximado:** no medido (no se llegó a probar el acceso).
+- **Acceso:** sólo HTML; sin API pública.
+- **Términos de uso:** Términos de uso (<https://patient.info/terms-and-conditions>, leídos el 2026-12-27): «Use of any automated system or software to extract any data from this website for commercial purposes is strictly prohibited» (incluye desarrollar o entrenar herramientas de IA) y «Automated extraction or analysis of Website content is prohibited unless authorised in writing»; reservan los derechos de minería de texto y datos. Su `rsl.xml` (<https://patient.info/rsl.xml>) declara `ai-all` pero remite a un pago (<https://internetcollective.org/license>).
+- **Evidencia trazable:** sí (URL por discusión).
+- **Decisión / motivo:** los términos prohíben el análisis automatizado y además el tema es salud, no dolores resolubles con software. Sólo se reabre con autorización escrita.
+
+### Tildes (comunidad tipo Reddit, inglés)
+- **Estado:** descartada (explorador, 2026-12-27)
+- **Público:** general en inglés, con sesgo a tecnología y noticias; comunidad pequeña, sin grupos de pymes ni de oficios que se hayan verificado.
+- **Volumen aproximado:** no medido.
+- **Acceso:** HTML público; `robots.txt` (<https://tildes.net/robots.txt>, leído el 2026-12-27) acepta raspadores informativos con ritmo razonable y bloquea a GPTBot y a servicios de SEO. Sin API documentada.
+- **Términos de uso:** (<https://docs.tildes.net/policies/terms-of-use>, leídos el 2026-12-27): no tratan el raspado ni la IA; los usuarios dan al sitio una licencia para operar el servicio.
+- **Evidencia trazable:** sí.
+- **Decisión / motivo:** términos sin trabas, pero el público es pequeño y técnico: no aporta lo que Hacker News y Stack Exchange no tienen. Se reabre si se mide una comunidad no técnica con volumen.
+
 ### Consumidor.gov.br (reclamos de consumidores, Brasil)
 - **Estado:** candidata (explorador, 2026-12-13)
 - **Público:** masivo y no técnico: consumidores brasileños con reclamos contra bancos, telecomunicaciones, comercio y servicios (en portugués, no en español).
@@ -113,7 +140,7 @@ próximas corridas). Última corrida: 2026-12-20.
 - **Acceso:** datos abiertos publicados como CSV mensuales en el Portal Brasileiro de Dados Abertos (<https://dados.gov.br/dataset/reclamacoes-do-consumidor-gov-br1>). Desde esta sesión dados.gov.br respondió 401 y dados.mj.gov.br no resolvió, así que **no se pudo abrir ningún CSV ni su diccionario de campos**. Un resultado de búsqueda lista un recurso «Relato do Consumidor» (2020), pero no se confirmó que el texto libre esté en los archivos descargables.
 - **Términos de uso:** Términos de Uso oficiales (<https://www.consumidor.gov.br/pages/conteudo/publico/7>, leídos el 2026-12-13): «a realização de consultas a relatórios e estatísticas divulgados pelo site é aberta a qualquer pessoa… independentemente da finalidade», y el relato de la reclamación es información pública (sección 6); los datos personales quedan fuera. No mencionan raspado ni uso para IA. Licencia de los datos abiertos: «Creative Commons Attribution» según un resultado de búsqueda de dados.gov.br; la página institucional del ministerio habla de CC BY-ND 3.0 (sin derivados): **hay divergencia y no se verificó en la página oficial del conjunto**. `robots.txt` (<https://www.consumidor.gov.br/robots.txt>, leído el 2026-12-13) sólo cierra rutas de usuario y de reclamación individual.
 - **Evidencia trazable:** por verificar (no se confirmó un link estable por reclamo; el CSV tendría al menos un identificador).
-- **Decisión / motivo:** es la única fuente nueva con público masivo y texto libre público de una entidad estatal, pero faltan dos datos antes de proponerla: que el CSV traiga el relato y qué licencia tiene exactamente. **2026-12-20:** la página del conjunto (<https://dados.gov.br/dados/conjuntos-dados/reclamacoes-do-consumidor-gov-br1>) ya responde 200, pero es una aplicación que carga los recursos por JavaScript y su API (`/api/publico/…`) devuelve 401 sin credenciales: sigue sin poder abrirse un CSV y sin confirmarse el relato ni la licencia. Siguiente paso: que alguien abra un CSV mensual con acceso a dados.gov.br (se necesita permitir ese dominio en la red de la rutina) y revisar si el portugués sirve a Felipe como mercado. No se propone esta semana.
+- **Decisión / motivo:** es la única fuente nueva con público masivo y texto libre público de una entidad estatal, pero faltan dos datos antes de proponerla: que el CSV traiga el relato y qué licencia tiene exactamente. **2026-12-20:** la página del conjunto (<https://dados.gov.br/dados/conjuntos-dados/reclamacoes-do-consumidor-gov-br1>) ya responde 200, pero es una aplicación que carga los recursos por JavaScript y su API (`/api/publico/…`) devuelve 401 sin credenciales: sigue sin poder abrirse un CSV y sin confirmarse el relato ni la licencia. Siguiente paso: que alguien abra un CSV mensual con acceso a dados.gov.br (se necesita permitir ese dominio en la red de la rutina) y revisar si el portugués sirve a Felipe como mercado. No se propone esta semana. **2026-12-27:** sin cambios: `dados.gov.br/api/publico/…` sigue respondiendo 401 y `dados.mj.gov.br` no resuelve desde la rutina.
 
 ### Menéame (agregador de noticias, España)
 - **Estado:** descartada (explorador, 2026-12-13)
